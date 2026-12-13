@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yasser El Mahdi Yamoun — Computer science student</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f81f7'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='15' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EYY%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Computer science student at NHSAT, Algiers. I build complete systems: an Android app that hosts a multiplayer game, and a world map built to stay fast on a phone."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.dataset.theme = stored;
+        } else if (matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip.text">Skip to content</a>
+
+    <header class="bar">
+      <div class="wrap bar-inner">
+        <a class="wordmark" href="#top">Yasser Yamoun</a>
+        <nav class="nav" aria-label="Main navigation" data-i18n-aria="nav.aria">
+          <a href="#work" data-i18n="nav.work">Work</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#path" data-i18n="nav.path">Path</a>
+          <a href="#skills" data-i18n="nav.skills">Skills</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="controls">
+          <button id="lang" class="ghost" type="button">FR</button>
+          <button id="theme" class="ghost" type="button">Light</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="wrap hero-inner">
+          <h1 class="hero-title">Yasser El Mahdi Yamoun</h1>
+          <p class="hero-meta" data-i18n="hero.meta">Computer science student · Algiers · 2026</p>
+          <p class="hero-support" data-i18n="hero.support">
+            I build complete systems: an app that hosts a multiplayer game from a phone, a world map
+            built to stay fast on one.
+          </p>
+          <a class="btn" href="#work" data-i18n="hero.cta">See the work</a>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="wrap">
+          <h2 class="section-title" data-i18n="sec.about">About</h2>
+          <div class="about">
+            <div class="about-text">
+              <p data-i18n="about.p1">
+                I'm a computer science student in the MI track at NHSAT — the National Higher School
+                of Advanced Technologies — in Algiers. I learn by building the whole thing: the
+                interface, the logic, and the parts that usually get skipped, like the network layer
+                or the performance budget on a phone.
+              </p>
+              <p data-i18n="about.p2">
+                Most of what I know comes from taking a problem apart until the pieces are simple.
+                Algorithms and dynamic programming are where I'm strongest, and I keep ending up on
+                projects where the hard part isn't the screen but what runs behind it.
+              </p>
+            </div>
+
+            <div class="widget" data-tilt>
+              <h3 class="widget-title" data-i18n="dp.title">Dynamic programming</h3>
+              <p class="widget-help" data-i18n="dp.help">
+                Click a cell to block it. Count the monotone paths from start to finish.
+              </p>
+              <canvas
+                id="dp-canvas"
+                class="dp-canvas"
+                width="320"
+                height="320"
+                tabindex="0"
+                aria-label="Path counting grid, 8 by 8. Arrow keys move, space blocks a cell."
+              ></canvas>
+              <p class="dp-readout">
+                <span data-i18n="dp.paths">Paths</span>:
+                <strong id="dp-count" aria-live="polite">3432</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="wrap">
+          <h2 class="section-title" data-i18n="sec.work">Work</h2>
+
+          <article class="work-item reveal">
+            <div class="work-meta">
+              <p class="meta" data-i18n="work.noctwolf.meta">2026 · Android app · Solo</p>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">NoctWolf</h3>
+              <p data-i18n="work.noctwolf.p1">
+                A werewolf game manager for Android where one phone runs the whole table. The host
+                phone is the server; players join from the app or from a browser on the same Wi-Fi.
+              </p>
+              <p data-i18n="work.noctwolf.p2">
+                I built the narrator dashboard for phases, votes, night actions and timers, classic
+                and custom role setups, and a guest web client so people can join without installing
+                anything. Roles can be generated by an AI model using the host's own API key. Ships
+                in English, French and Arabic with a full right-to-left layout.
+              </p>
+              <p data-i18n="work.noctwolf.p3">
+                The hard part was hosting a real server on a phone and keeping every client in sync
+                over the local network, with reconnects and late joiners, without breaking the game
+                state.
+              </p>
+              <p class="stack" data-i18n="work.noctwolf.stack">
+                Expo · React Native · TypeScript · local sockets · mDNS
+              </p>
+              <p class="links">
+                <a
+                  href="https://github.com/99yasopp/noctwolf"
+                  target="_blank"
+                  rel="noopener"
+                  data-i18n="work.noctwolf.code"
+                  >Code</a
+                >
+                <a
+                  href="https://github.com/99yasopp/noctwolf/releases/latest"
+                  target="_blank"
+                  rel="noopener"
+                  data-i18n="work.noctwolf.download"
+                  >Download</a
+                >
+              </p>
+            </div>
+          </article>
+
+          <article class="work-item reveal">
+            <div class="work-meta">
+              <p class="meta" data-i18n="work.wrld.meta">2026 · Web app · Solo</p>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">Wrld/Map</h3>
+              <p data-i18n="work.wrld.p1">
+                A pannable world map you can click and search. Pick a country for its facts, World
+                Bank figures and neighbours, or step back to 1000, 1500, 1815 and 1914 and see the
+                world drawn with historical borders instead of modern ones.
+              </p>
+              <p data-i18n="work.wrld.p2">
+                It measures great-circle distance, draws a live day–night shadow from the sun's
+                position, ranks countries by population, area and GDP, keeps every view in the URL
+                so it can be shared, and works from the keyboard. No backend: the geometry is
+                simplified and quantized at build time and shipped as plain JSON, so the map loads
+                without a map library.
+              </p>
+              <p data-i18n="work.wrld.p3">
+                The hard part was mobile performance — the map had to stay smooth on a phone without
+                WebGL, so the renderer only redraws what changes.
+              </p>
+              <p class="stack" data-i18n="work.wrld.stack">React · TypeScript · Vite · d3-geo · SVG</p>
+              <p class="links">
+                <a
+                  href="https://github.com/99yasopp/wrld-map"
+                  target="_blank"
+                  rel="noopener"
+                  data-i18n="work.wrld.code"
+                  >Code</a
+                >
+                <a
+                  href="https://99yasopp.github.io/wrld-map/"
+                  target="_blank"
+                  rel="noopener"
+                  data-i18n="work.wrld.open"
+                  >Open site</a
+                >
+              </p>
+            </div>
+          </article>
+
+          <article class="work-item reveal">
+            <div class="work-meta">
+              <p class="meta" data-i18n="work.mine.meta">2021 · Scratch · Solo · First place</p>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">Minesweeper</h3>
+              <p data-i18n="work.mine.p1">
+                A complete Minesweeper built in Scratch for a middle-school competition, where it
+                took first place. No libraries and no search: the mine layout, the numbering and the
+                reveal logic were worked out by hand.
+              </p>
+              <p class="links">
+                <span class="muted" data-i18n="work.mine.nolink">No public build</span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="path">
+        <div class="wrap">
+          <h2 class="section-title" data-i18n="sec.path">Path</h2>
+          <ol class="path-list">
+            <li class="path-item">
+              <span class="path-year">2021</span>
+              <p data-i18n="path.1">
+                First place, middle-school programming competition, with a Minesweeper built from
+                scratch in Scratch.
+              </p>
+            </li>
+            <li class="path-item">
+              <span class="path-year">2025</span>
+              <p data-i18n="path.2">Baccalaureate, mathematics stream, 18.12/20.</p>
+            </li>
+            <li class="path-item">
+              <span class="path-year">2025</span>
+              <p data-i18n="path.3">
+                Started at NHSAT, Algiers, in the MI track: mathematics and computer science.
+              </p>
+            </li>
+            <li class="path-item">
+              <span class="path-year">2026</span>
+              <p data-i18n="path.4">
+                Major of my promotion for the second semester and the full year, annual average
+                17.04/20.
+              </p>
+            </li>
+            <li class="path-item">
+              <span class="path-year">2026</span>
+              <p data-i18n="path.5">NoctWolf, my first networked application.</p>
+            </li>
+            <li class="path-item">
+              <span class="path-year">2026</span>
+              <p data-i18n="path.6">Wrld/Map, built around mobile performance limits.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="wrap">
+          <h2 class="section-title" data-i18n="sec.skills">Skills</h2>
+          <div class="skills-row">
+            <h3 class="skills-name" data-i18n="skills.strong">Strong</h3>
+            <p class="skills-items" data-i18n="skills.s1">
+              Python · Algorithms and dynamic programming · AI agents and agentic workflows · Computer
+              networking · Problem solving · English, French and Arabic
+            </p>
+          </div>
+          <div class="skills-row">
+            <h3 class="skills-name" data-i18n="skills.comfortable">Comfortable</h3>
+            <p class="skills-items" data-i18n="skills.s2">
+              C · TypeScript · Frontend development and UI design · Expo / React Native · Linux · Git
+              and GitHub
+            </p>
+          </div>
+          <div class="skills-row">
+            <h3 class="skills-name" data-i18n="skills.learning">Learning</h3>
+            <p class="skills-items" data-i18n="skills.s3">
+              React for the web · Backend development · Cybersecurity · Spanish
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="outside">
+        <div class="wrap">
+          <h2 class="section-title" data-i18n="sec.outside">Outside code</h2>
+          <div class="outside">
+            <div class="outside-item reveal">
+              <p>
+                <strong data-i18n="interest.games.title">Games.</strong>
+                <span data-i18n="interest.games.body">
+                  I play puzzle and escape-room games, and I play on Linux. Getting a Windows-only
+                  title to run means reading the error, finding the right layer, and testing until it
+                  works, which is the same loop as debugging.
+                </span>
+              </p>
+            </div>
+            <div class="outside-item reveal">
+              <p>
+                <strong data-i18n="interest.film.title">Film and TV.</strong>
+                <span data-i18n="interest.film.body">
+                  Mr. Robot is what made me want to understand systems, security and how machines
+                  actually work. I watch in English and French, and both got better because of it.
+                </span>
+              </p>
+            </div>
+            <div class="outside-item reveal">
+              <p>
+                <strong data-i18n="interest.sport.title">Sport.</strong>
+                <span data-i18n="interest.sport.body">
+                  The gym clears my head after a long day. Volleyball keeps me working with a team
+                  instead of a screen.
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="wrap">
+          <h2 class="section-title" data-i18n="sec.contact">Contact</h2>
+          <p class="contact-lead" data-i18n="contact.lead">
+            Open to internships, student projects, and anything where the hard part is the algorithm.
+          </p>
+          <p class="contact-links">
+            <a href="mailto:yamounyassermahdi@gmail.com">yamounyassermahdi@gmail.com</a>
+            <a href="https://github.com/99yasopp" target="_blank" rel="noopener">github.com/99yasopp</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p>YAMOUN Yasser El Mahdi · 2026</p>
+        <a href="#top" data-i18n="footer.top">Back to top</a>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript" data-i18n="noscript.text">
+        The 3D background and the interactive grid need JavaScript. Everything else is readable
+        without it. Email: yamounyassermahdi@gmail.com
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
