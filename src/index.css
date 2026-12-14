@@ -1,0 +1,332 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens. One place to change colors, radius and spacing.
+   Night is the default; [data-mode='day'] swaps the same variables.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #070b11;
+  --bg-2: #0b111a;
+  --surface: #0d141d;
+  --glass: rgb(13 20 29 / 0.72);
+  --glass-strong: rgb(10 16 24 / 0.9);
+  --ink: #e6eef7;
+  --ink-soft: #c3cfdd;
+  --muted: #8fa0b3;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --accent: #2f81f7;
+  --accent-soft: rgb(47 129 247 / 0.16);
+  --hot: #ff7a1a;
+  --green: #34d399;
+  --shadow: 0 24px 70px -20px rgb(0 0 0 / 0.8);
+  --radius: 18px;
+  --radius-sm: 11px;
+  --halo: 0 0 0 1px var(--line), 0 1px 0 0 rgb(255 255 255 / 0.05) inset;
+  color-scheme: dark;
+}
+
+[data-mode='day'] {
+  --bg: #e9eef5;
+  --bg-2: #f7f9fc;
+  --surface: #ffffff;
+  --glass: rgb(255 255 255 / 0.74);
+  --glass-strong: rgb(255 255 255 / 0.92);
+  --ink: #0b1220;
+  --ink-soft: #1f2d40;
+  --muted: #55708c;
+  --line: rgb(11 18 32 / 0.1);
+  --line-strong: rgb(11 18 32 / 0.18);
+  --accent: #1f5fd0;
+  --accent-soft: rgb(31 95 208 / 0.12);
+  --hot: #d9640a;
+  --green: #0f9f6e;
+  --shadow: 0 24px 60px -24px rgb(15 32 60 / 0.35);
+  color-scheme: light;
+}
+
+/* Expose the tokens to Tailwind so `bg-surface`, `text-muted`, `border-line` work. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-inksoft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-linestrong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-hot: var(--hot);
+  --color-green: var(--green);
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-panel: var(--radius);
+  --radius-chip: var(--radius-sm);
+}
+
+/* ------------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* The plain version scrolls the document instead. */
+body[data-plain='true'] {
+  overflow: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Surfaces                                                            */
+/* ------------------------------------------------------------------ */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+.topbar {
+  background: linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 62%, transparent 100%);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.btn:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: color-mix(in oklab, var(--accent) 88%, white);
+}
+
+/* Film grain over everything. Inline SVG noise, no image file. */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  translate: 0 2px;
+  background: var(--accent);
+  animation: blink 1.05s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .caret {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen-reader only, used for the keyboard object list. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tab mirror of the 3D objects. Hidden until something inside takes focus. */
+.sr-nav {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sr-nav:focus-within {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  white-space: nowrap;
+  clip-path: none;
+  display: flex;
+  gap: 8px;
+  z-index: 70;
+  background: var(--glass-strong);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+/* Notebook page change. */
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-12deg) translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-flip {
+  animation: flip 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-flip {
+    animation: none;
+  }
+}
