@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="city">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Yasser El Mahdi Yamoun — The Journey</title>
+    <meta
+      name="description"
+      content="A scroll-driven 3D journey through the work of Yasser El Mahdi Yamoun: computer science student at NHSAT, Algiers. Projects, skills, timeline and contact."
+    />
+    <meta name="author" content="Yasser El Mahdi Yamoun" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3eee2" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yasser El Mahdi Yamoun — The Journey" />
+    <meta
+      property="og:description"
+      content="One continuous 3D world, six chapters. Terrain by day, Neo City by night — same path, same landmarks."
+    />
+    <meta property="og:image" content="og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <script>
+      // Resolve the theme before first paint (stored choice, else system).
+      (function () {
+        try {
+          var stored = localStorage.getItem('journey-theme');
+          var theme =
+            stored === 'terrain' || stored === 'city'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'terrain'
+                : 'city';
+          document.documentElement.dataset.theme = theme;
+          var colors = { terrain: '#f3eee2', city: '#05070f' };
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            if (m.getAttribute('media')) m.remove();
+            m.setAttribute('content', colors[theme]);
+          });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width: 680px; margin: 0 auto; padding: 48px 20px; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1 style="font-size: 24px">Yasser El Mahdi Yamoun</h1>
+        <p>Computer science student at NHSAT, Algiers. The Journey is a scroll-driven 3D world and needs JavaScript for the scene.</p>
+        <p>
+          Reach me at <a href="mailto:yamounyassermahdi@gmail.com">yamounyassermahdi@gmail.com</a> or
+          <a href="https://github.com/99yasopp">github.com/99yasopp</a>.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

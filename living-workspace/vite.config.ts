@@ -3,13 +3,12 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
- * GitHub Pages base path.
- * - User site (repo `99yasopp.github.io`) -> '/' (default, nothing to do)
- * - Project site (repo `my-repo`)        -> '/my-repo/'
- * Set it at build time:
- *   VITE_BASE_PATH=/my-repo/ npm run build
+ * Base path for this site. It is served from a subfolder of the Pages site:
+ *   https://<user>.github.io/<repo>/living-workspace/
+ * Change the default here (or set VITE_BASE_PATH at build time) if the repo
+ * name changes. The deploy workflow passes it explicitly.
  */
-const base = process.env.VITE_BASE_PATH || '/';
+const base = process.env.VITE_BASE_PATH || '/living-workspace/';
 
 export default defineConfig({
   base,

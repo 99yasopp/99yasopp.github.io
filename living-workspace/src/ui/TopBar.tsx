@@ -65,6 +65,13 @@ export function TopBar() {
             {sound ? <SpeakerOn /> : <SpeakerOff />}
           </IconButton>
 
+          <a
+            href="../"
+            className="hidden rounded-full border border-line px-3 py-1.5 text-[12.5px] text-muted transition-colors hover:border-linestrong hover:text-ink sm:block"
+          >
+            The Journey ↗
+          </a>
+
           <button
             onClick={() => {
               setPlain(true);

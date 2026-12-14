@@ -23,7 +23,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+          cache-dependency-path: |
+            journey/package-lock.json
+            living-workspace/package-lock.json
+      - run: npm --prefix journey ci
+      - run: npm --prefix living-workspace ci
+      # Builds both sites and assembles one dist/: journey at /, desk at /living-workspace/.
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
