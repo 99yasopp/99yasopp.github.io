@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Yasser El Mahdi Yamoun — One Object</title>
+    <meta
+      name="description"
+      content="A scroll-driven portfolio built around one morphing 3D object: projects, skills, timeline and contact for Yasser El Mahdi Yamoun, computer science student at NHSAT, Algiers."
+    />
+    <meta name="author" content="Yasser El Mahdi Yamoun" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#060a13" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yasser El Mahdi Yamoun — One Object" />
+    <meta
+      property="og:description"
+      content="One 3D object guides a scroll through six sections: hero, about, skills, projects, experience and contact."
+    />
+    <meta property="og:image" content="og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <script>
+      // Resolve the theme before first paint: stored choice, else the system.
+      (function () {
+        try {
+          var stored = localStorage.getItem('one-object-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6efe6' : '#060a13');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div
+        style="max-width: 680px; margin: 0 auto; padding: 48px 20px; font-family: system-ui, sans-serif; line-height: 1.6"
+      >
+        <h1 style="font-size: 26px; margin-bottom: 8px">Yasser El Mahdi Yamoun</h1>
+        <p>Computer science student at NHSAT, Algiers. One Object needs JavaScript for the 3D scene.</p>
+        <p>
+          Reach me at
+          <a href="mailto:yamounyassermahdi@gmail.com">yamounyassermahdi@gmail.com</a> or
+          <a href="https://github.com/99yasopp">github.com/99yasopp</a>.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

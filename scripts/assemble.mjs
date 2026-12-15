@@ -1,7 +1,6 @@
-/** Combine both site builds into one Pages artifact: journey at /, desk at /living-workspace/. */
+/** Add the archived desk site to the One Object build. */
 import { cp, rm } from 'node:fs/promises';
 
-await rm('dist', { recursive: true, force: true });
-await cp('journey/dist', 'dist', { recursive: true });
+await rm('dist/living-workspace', { recursive: true, force: true });
 await cp('living-workspace/dist', 'dist/living-workspace', { recursive: true });
-console.log('dist/: journey at /, living-workspace at /living-workspace/');
+console.log('dist/: One Object at /, Living Workspace at /living-workspace/');
